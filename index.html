@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-mesh"></div>
+    <canvas id="live-bg-canvas" class="live-bg-canvas"></canvas>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <main class="app-container">
+    <section class="calculator" aria-label="Interactive Calculator">
+      <div class="glass-glare" aria-hidden="true"></div>
+      <div class="calculator-display" role="region" aria-label="Calculator display">
+        <div
+          id="expression-display"
+          class="display-expression"
+          aria-live="polite"
+        ></div>
+        <div
+          id="result-display"
+          class="display-main"
+          aria-live="assertive"
+          aria-atomic="true"
+        >0</div>
+      </div>
+
+      <div class="calculator-keypad" role="group" aria-label="Calculator keypad">
+        <button
+          type="button"
+          class="btn btn-control btn-span-2"
+          data-action="clear"
+          data-key="Escape"
+          aria-label="All Clear"
+        >AC</button>
+        <button
+          type="button"
+          class="btn btn-control"
+          data-action="backspace"
+          data-key="Backspace"
+          aria-label="Backspace"
+        >
+          <svg class="icon-backspace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="/"
+          data-key="/"
+          aria-label="Divide"
+        >&divide;</button>
+
+        <button type="button" class="btn btn-number" data-value="7" data-key="7">7</button>
+        <button type="button" class="btn btn-number" data-value="8" data-key="8">8</button>
+        <button type="button" class="btn btn-number" data-value="9" data-key="9">9</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="*"
+          data-key="*"
+          aria-label="Multiply"
+        >&times;</button>
+
+        <button type="button" class="btn btn-number" data-value="4" data-key="4">4</button>
+        <button type="button" class="btn btn-number" data-value="5" data-key="5">5</button>
+        <button type="button" class="btn btn-number" data-value="6" data-key="6">6</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="-"
+          data-key="-"
+          aria-label="Subtract"
+        >&minus;</button>
+
+        <button type="button" class="btn btn-number" data-value="1" data-key="1">1</button>
+        <button type="button" class="btn btn-number" data-value="2" data-key="2">2</button>
+        <button type="button" class="btn btn-number" data-value="3" data-key="3">3</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-operator="+"
+          data-key="+"
+          aria-label="Add"
+        >+</button>
+
+        <button type="button" class="btn btn-number btn-span-2" data-value="0" data-key="0">0</button>
+        <button
+          type="button"
+          class="btn btn-number"
+          data-value="."
+          data-key="."
+          aria-label="Decimal point"
+        >.</button>
+        <button
+          type="button"
+          class="btn btn-equals"
+          data-action="equals"
+          data-key="Enter"
+          aria-label="Equals"
+        >=</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

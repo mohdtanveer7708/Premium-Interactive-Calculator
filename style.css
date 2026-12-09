@@ -1,0 +1,733 @@
+:root {
+  --bg-obsidian: #02040a;
+  --bg-navy: #060b1b;
+
+  --glass-surface: linear-gradient(
+    148deg,
+    rgba(22, 29, 56, 0.50) 0%,
+    rgba(10, 14, 30, 0.68) 54%,
+    rgba(6, 9, 20, 0.80) 100%
+  );
+  --glass-shadow:
+    0 38px 100px rgba(0, 0, 0, 0.82),
+    0 16px 40px rgba(3, 6, 18, 0.68),
+    0 0 90px rgba(99, 102, 241, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --display-bg: linear-gradient(
+    180deg,
+    rgba(3, 5, 13, 0.78) 0%,
+    rgba(9, 14, 30, 0.56) 100%
+  );
+  --display-border: rgba(165, 180, 252, 0.12);
+  --display-shadow:
+    inset 0 6px 22px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(186, 202, 240, 0.76);
+  --text-error: #fb7185;
+
+  --btn-num-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  --btn-num-hover-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(99, 102, 241, 0.11) 100%
+  );
+  --btn-num-border: rgba(255, 255, 255, 0.11);
+
+  --btn-ctrl-bg: linear-gradient(
+    160deg,
+    rgba(148, 163, 184, 0.16) 0%,
+    rgba(71, 85, 105, 0.07) 100%
+  );
+  --btn-ctrl-hover-bg: linear-gradient(
+    160deg,
+    rgba(148, 163, 184, 0.24) 0%,
+    rgba(100, 116, 139, 0.14) 100%
+  );
+  --btn-ac-bg: linear-gradient(
+    160deg,
+    rgba(244, 63, 94, 0.16) 0%,
+    rgba(159, 18, 57, 0.07) 100%
+  );
+  --btn-ac-hover-bg: linear-gradient(
+    160deg,
+    rgba(244, 63, 94, 0.26) 0%,
+    rgba(190, 18, 60, 0.14) 100%
+  );
+
+  --btn-op-bg: radial-gradient(
+    circle at 30% 25%,
+    rgba(167, 139, 250, 0.34) 0%,
+    rgba(99, 102, 241, 0.22) 52%,
+    rgba(37, 99, 235, 0.18) 100%
+  );
+  --btn-op-hover-bg: radial-gradient(
+    circle at 30% 25%,
+    rgba(196, 181, 253, 0.46) 0%,
+    rgba(124, 58, 237, 0.32) 55%,
+    rgba(59, 130, 246, 0.28) 100%
+  );
+  --btn-op-border: rgba(167, 139, 250, 0.36);
+
+  --btn-eq-bg: linear-gradient(
+    135deg,
+    #a78bfa 0%,
+    #7c3aed 38%,
+    #4f46e5 70%,
+    #2563eb 100%
+  );
+  --btn-eq-hover-bg: linear-gradient(
+    135deg,
+    #c4b5fd 0%,
+    #8b5cf6 38%,
+    #6366f1 70%,
+    #3b82f6 100%
+  );
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --glare-x: 28%;
+  --glare-y: 18%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background: radial-gradient(ellipse at 50% 0%, #0a1026 0%, var(--bg-navy) 48%, var(--bg-obsidian) 100%);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* =========================================================
+   CINEMATIC LIVE CANVAS BACKDROP
+   ========================================================= */
+.ambient-scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-mesh {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.20) 0%, transparent 48%),
+    radial-gradient(circle at 50% 82%, rgba(56, 189, 248, 0.14) 0%, transparent 46%);
+  filter: blur(40px);
+  animation: meshBreath 16s ease-in-out infinite alternate;
+}
+
+@keyframes meshBreath {
+  0% { transform: scale(1) translate3d(-1%, -1%, 0); }
+  100% { transform: scale(1.08) translate3d(2%, 2%, 0); }
+}
+
+.live-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 42%, rgba(2, 4, 10, 0.72) 100%);
+}
+
+/* =========================================================
+   UNIQUE ARCHITECTURAL GLASS MONOLITH
+   ========================================================= */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+
+.calculator {
+  position: relative;
+  width: 100%;
+  max-width: 404px;
+  padding: 26px 24px 24px;
+  border-radius: 40px 18px 40px 18px;
+  background: var(--glass-surface);
+  backdrop-filter: blur(42px) saturate(175%);
+  -webkit-backdrop-filter: blur(42px) saturate(175%);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-luxury), box-shadow 350ms var(--ease-luxury);
+}
+
+/* Animated Luminous Prismatic Border */
+.calculator::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.3px;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(165, 180, 252, 0.30) 24%,
+    rgba(139, 92, 246, 0.36) 50%,
+    rgba(56, 189, 248, 0.28) 76%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  background-size: 200% 200%;
+  animation: rimFlow 10s ease-in-out infinite alternate;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes rimFlow {
+  0% { background-position: 0% 25%; }
+  100% { background-position: 100% 75%; }
+}
+
+/* Top Optical Crown Accent */
+.calculator::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 181, 253, 0.65),
+    rgba(96, 165, 250, 0.65),
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+  pointer-events: none;
+}
+
+/* Interactive Specular Glare Overlay */
+.glass-glare {
+  position: absolute;
+  inset: 1px;
+  border-radius: 39px 17px 39px 17px;
+  background: radial-gradient(
+    360px circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(165, 180, 252, 0.04) 38%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================================
+   RECESSED TELEMETRY DISPLAY PANEL
+   ========================================================= */
+.calculator-display {
+  position: relative;
+  z-index: 1;
+  background: var(--display-bg);
+  border: 1px solid var(--display-border);
+  border-radius: 26px 12px 26px 12px;
+  padding: 22px 22px 20px;
+  min-height: 134px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 10px;
+  overflow: hidden;
+  box-shadow: var(--display-shadow);
+}
+
+.calculator-display::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.calculator-display::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.55),
+    rgba(56, 189, 248, 0.50),
+    transparent
+  );
+  animation: horizonPulse 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes horizonPulse {
+  0% { opacity: 0.45; transform: scaleX(0.88); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+.display-expression {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.03em;
+  transition: color 180ms ease;
+}
+
+.display-expression.is-error-hint {
+  color: rgba(251, 113, 133, 0.88);
+}
+
+.display-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 2.7rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 26px rgba(165, 180, 252, 0.36),
+    0 0 8px rgba(255, 255, 255, 0.16),
+    0 2px 12px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  transition: font-size 160ms var(--ease-luxury), color 180ms ease, text-shadow 180ms ease;
+}
+
+.display-main::-webkit-scrollbar {
+  display: none;
+}
+
+.display-main.is-medium {
+  font-size: 2.02rem;
+}
+
+.display-main.is-small {
+  font-size: 1.48rem;
+}
+
+.display-main.is-error {
+  font-family: var(--font-sans);
+  font-size: 1.22rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-error);
+  text-shadow: 0 0 18px rgba(251, 113, 133, 0.35);
+  white-space: normal;
+  word-break: break-word;
+  animation: shake 280ms ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+/* =========================================================
+   SCULPTED MIXED-GEOMETRY KEYPAD
+   ========================================================= */
+.calculator-keypad {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  align-items: center;
+}
+
+.btn {
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  height: 64px;
+  border-radius: 22px 11px 22px 11px;
+  border: 1px solid var(--btn-num-border);
+  background: var(--btn-num-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.38);
+  transition:
+    transform 180ms var(--ease-luxury),
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    color 180ms ease;
+}
+
+/* Specular Light Sweep on Hover */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  transition: transform 520ms var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn:hover::before {
+  transform: translateX(260%) skewX(-22deg);
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(165, 180, 252, 0.9);
+  outline-offset: 2px;
+}
+
+.btn-span-2 {
+  grid-column: span 2;
+  border-radius: 999px;
+}
+
+/* Number Tiles (Asymmetric Chamfered Quartz + Capsule 0) */
+.btn-number:hover {
+  background: var(--btn-num-hover-bg);
+  border-color: rgba(165, 180, 252, 0.38);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(99, 102, 241, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.btn-number:active,
+.btn-number.is-active {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(165, 180, 252, 0.48);
+  transform: translateY(1px) scale(0.95);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.48),
+    0 0 14px rgba(99, 102, 241, 0.24),
+    inset 0 2px 7px rgba(0, 0, 0, 0.45);
+}
+
+/* Control Keys (AC Capsule + Backspace Quartz) */
+.btn-control {
+  background: var(--btn-ctrl-bg);
+  border-color: rgba(148, 163, 184, 0.20);
+  color: #e2e8f0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.btn-control:hover {
+  background: var(--btn-ctrl-hover-bg);
+  border-color: rgba(203, 213, 225, 0.38);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.44),
+    0 0 18px rgba(148, 163, 184, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.btn-control:active,
+.btn-control.is-active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.45),
+    inset 0 2px 7px rgba(0, 0, 0, 0.45);
+}
+
+.btn-control[data-action="clear"] {
+  background: var(--btn-ac-bg);
+  border-color: rgba(251, 113, 133, 0.26);
+  color: #fecdd3;
+}
+
+.btn-control[data-action="clear"]:hover {
+  background: var(--btn-ac-hover-bg);
+  border-color: rgba(251, 113, 133, 0.48);
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(244, 63, 94, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.icon-backspace {
+  width: 21px;
+  height: 21px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 4px rgba(148, 163, 184, 0.28));
+}
+
+/* Circular Optical Lens Operator Pods */
+.btn-operator,
+.btn-equals {
+  width: 64px;
+  height: 64px;
+  justify-self: center;
+  border-radius: 50%;
+}
+
+.btn-operator {
+  background: var(--btn-op-bg);
+  border-color: var(--btn-op-border);
+  color: #e0e7ff;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-shadow: 0 0 14px rgba(139, 92, 246, 0.50);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.55),
+    0 0 16px rgba(99, 102, 241, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn-operator:hover {
+  background: var(--btn-op-hover-bg);
+  border-color: rgba(196, 181, 253, 0.58);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 14px 28px rgba(30, 27, 75, 0.6),
+    0 0 24px rgba(124, 58, 237, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.btn-operator:active,
+.btn-operator.is-active {
+  background: rgba(124, 58, 237, 0.42);
+  border-color: rgba(196, 181, 253, 0.72);
+  transform: translateY(1px) scale(0.94);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(139, 92, 246, 0.36),
+    inset 0 2px 7px rgba(0, 0, 0, 0.42);
+}
+
+/* Luminous Hero Crystal Orb Equals Button */
+.btn-equals {
+  background: var(--btn-eq-bg);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.35);
+  box-shadow:
+    0 12px 30px rgba(79, 70, 229, 0.55),
+    0 0 26px rgba(139, 92, 246, 0.40),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(30, 27, 75, 0.42);
+}
+
+.btn-equals:hover {
+  background: var(--btn-eq-hover-bg);
+  border-color: rgba(255, 255, 255, 0.52);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    0 16px 36px rgba(79, 70, 229, 0.65),
+    0 0 34px rgba(139, 92, 246, 0.52),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(30, 27, 75, 0.35);
+}
+
+.btn-equals:active,
+.btn-equals.is-active {
+  transform: translateY(1px) scale(0.94);
+  box-shadow:
+    0 6px 16px rgba(79, 70, 229, 0.48),
+    0 0 20px rgba(139, 92, 246, 0.36),
+    inset 0 2px 7px rgba(15, 23, 42, 0.45);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (MOBILE & SHORT VIEWPORTS)
+   ========================================================= */
+@media (max-width: 440px) {
+  body {
+    padding: 14px;
+  }
+
+  .calculator {
+    max-width: 100%;
+    padding: 20px 18px 18px;
+    border-radius: 32px 14px 32px 14px;
+    gap: 18px;
+  }
+
+  .glass-glare {
+    border-radius: 31px 13px 31px 13px;
+  }
+
+  .calculator-display {
+    padding: 18px 18px 16px;
+    min-height: 114px;
+    border-radius: 20px 10px 20px 10px;
+  }
+
+  .display-main {
+    font-size: 2.25rem;
+  }
+
+  .display-main.is-medium {
+    font-size: 1.72rem;
+  }
+
+  .display-main.is-small {
+    font-size: 1.32rem;
+  }
+
+  .calculator-keypad {
+    gap: 11px;
+  }
+
+  .btn {
+    height: 58px;
+    border-radius: 18px 9px 18px 9px;
+    font-size: 1.25rem;
+  }
+
+  .btn-span-2 {
+    border-radius: 999px;
+  }
+
+  .btn-operator,
+  .btn-equals {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+  }
+}
+
+@media (max-height: 620px) {
+  body {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .calculator {
+    padding: 18px 16px 16px;
+    gap: 14px;
+  }
+
+  .calculator-display {
+    min-height: 94px;
+    padding: 14px 16px;
+  }
+
+  .btn {
+    height: 50px;
+  }
+
+  .btn-operator,
+  .btn-equals {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-mesh,
+  .calculator::before,
+  .calculator-display::after {
+    animation: none;
+  }
+
+  .btn,
+  .btn::before,
+  .calculator,
+  .display-main,
+  .display-expression {
+    transition: none;
+  }
+
+  .display-main.is-error {
+    animation: none;
+  }
+}
